@@ -1,0 +1,6 @@
+numpy
+scikit-learn
+pydantic
+python-dotenv
+pytest
+ruff

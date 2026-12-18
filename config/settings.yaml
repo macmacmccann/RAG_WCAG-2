@@ -1,0 +1,22 @@
+app:
+  name: rag-wcag
+  environment: dev
+
+paths:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  index_dir: .vector_store
+
+ingestion:
+  allowed_extensions: [".txt", ".md"]
+
+chunking:
+  chunk_size: 500
+  chunk_overlap: 50
+
+embedding:
+  provider: local_tfidf
+  dimension: 384
+
+retrieval:
+  top_k: 5

@@ -2,5 +2,6 @@ numpy
 scikit-learn
 pydantic
 python-dotenv
+PyYAML
 pytest
 ruff

@@ -1,3 +1,3 @@
 """Core RAG package."""
 
-__all__ = ["config", "ingest", "chunking", "embeddings", "retriever", "pipeline"]
+__all__ = ["chunking", "config", "embeddings", "ingest", "pipeline", "retriever"]

@@ -3,6 +3,7 @@ from pathlib import Path
 from .chunking import chunk_documents
 from .config import load_settings
 from .embeddings import LocalTfidfEmbedder
+from .generation import build_generator
 from .ingest import load_documents
 from .retriever import retrieve_top_k
 from .vector_store import LocalVectorStore
@@ -15,6 +16,7 @@ class RagPipeline:
         self.settings = load_settings(settings_path)
         self.embedder = LocalTfidfEmbedder()
         self.store = LocalVectorStore(self.settings.paths.get("index_dir", ".vector_store"))
+        self.generator = build_generator(self.settings.generation)
         self._chunks = []
         self._vectors = []
 
@@ -52,3 +54,9 @@ class RagPipeline:
         k = int(top_k or self.settings.retrieval.get("top_k", 5))
         q_vec = self.embedder.embed_texts([question])[0]
         return retrieve_top_k(q_vec, self._chunks, self._vectors, top_k=k)
+
+    def answer(self, question: str, top_k: int | None = None) -> str:
+        if self.generator is None:
+            raise RuntimeError("Generation disabled. Set generation.provider in config/settings.yaml.")
+        results = self.query(question, top_k=top_k)
+        return self.generator.generate(question, results)

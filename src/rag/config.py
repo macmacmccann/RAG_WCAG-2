@@ -29,6 +29,10 @@ class Settings:
     def retrieval(self) -> dict[str, Any]:
         return self.raw.get("retrieval", {})
 
+    @property
+    def generation(self) -> dict[str, Any]:
+        return self.raw.get("generation", {})
+
 
 def load_settings(path: str | Path = "config/settings.yaml") -> Settings:
     settings_path = Path(path)
